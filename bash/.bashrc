@@ -324,7 +324,9 @@ complete -F _tmj_complete tmj
 # --- Istege bagli gelistirici araclari: KURULUYSA etkinlesir, yoksa sessizce atlanir ---
 # Kurulum: tools/install-tools.sh. Ne ise yaradiklari: `yardim araclar`.
 # Bu blok ~/.bashrc.local'dan SONRA gelir: ~/.local/bin PATH'e orada eklenir (fd/bat baglari orada).
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) [ -d "$HOME/.local/bin" ] && PATH="$HOME/.local/bin:$PATH" ;; esac
 case ":$PATH:" in *":$HOME/.cargo/bin:"*) ;; *) [ -d "$HOME/.cargo/bin" ] && PATH="$HOME/.cargo/bin:$PATH" ;; esac   # cargo install ile kurulanlar
+export PATH
 if command -v zoxide >/dev/null 2>&1; then eval "$(zoxide init bash)"; fi   # z <klasor>, zi
 if command -v mise >/dev/null 2>&1; then eval "$(mise activate bash)"; fi   # dil surumleri (node, python ...)
 if command -v atuin >/dev/null 2>&1; then eval "$(atuin init bash)"; fi    # Ctrl-r: dizin/cikis kodu ile gecmis arama
@@ -338,6 +340,13 @@ if command -v bat >/dev/null 2>&1; then                                      # C
     export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:200 {}'"
 fi
 if command -v eza >/dev/null 2>&1; then alias lt='eza --tree --level=2'; fi  # ls agaci (2 seviye)
+
+# help: agy-danger [args...] -- Run Antigravity CLI with all permission prompts auto-approved (--dangerously-skip-permissions)
+alias agy-danger='agy --dangerously-skip-permissions'
+# help: agy-rc [args...] -- Run Antigravity CLI with remote control enabled (--remote-control)
+alias agy-rc='agy --remote-control'
+# help: agy-danger-rc [args...] -- Run Antigravity CLI with permissions auto-approved and remote control enabled
+alias agy-danger-rc='agy --dangerously-skip-permissions --remote-control'
 
 # --- yardim: bu reponun dokumanlari (docs/*.md) terminalde ---
 # .bashrc repo'ya sembolik bagliysa dokumanlar bulunur (install.sh boyle kurar).

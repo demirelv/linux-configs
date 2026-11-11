@@ -27,6 +27,7 @@ export PATH="$HOME/.local/bin:$PATH"
 | `lc-help [kelime]` | Komut/kisayol/arac arama (Ingilizce); ayrinti: [lc-help.md](lc-help.md) |
 | `yardim [konu]` | Bu dokumanlari terminalde goster. `yardim -l` konular, `yardim ara <kelime>` arama. Varsayilan konu `ozet`. |
 | `z <klasor>`, `zi` | Sik gidilen klasore atla (zoxide kuruluysa; bkz. [araclar.md](araclar.md)) |
+| `agy-danger`, `agy-rc`, `agy-danger-rc` | Antigravity CLI (`agy`) kisayollari: izinleri otomatik onayla (`--dangerously-skip-permissions`), uzaktan kontrolu ac (`--remote-control`) veya ikisini birden etkinlestir. |
 
 Ortam degiskenleri (makineye ozel olanlar `~/.bashrc.local`'a):
 
