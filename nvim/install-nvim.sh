@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Neovim'i resmi GitHub release arsivinden kurar (sudo yok): ~/.local/opt/nvim-<surum>, ~/.local/bin/nvim bagi.
-# Neden apt degil: Ubuntu deposundaki neovim 0.11; nvim-treesitter (main dali) 0.12 ister
-# ("feat!: drop support for Nvim 0.11"), 0.11'de parser kurulumu "attempt to index field 'list'" ile duser.
-# Surum ve sha256 sabit: indirilen arsiv sha256sum -c ile dogrulanmadan acilmaz, bag degismez.
-# Surum yukseltmek: NVIM_VERSION ve iki sha256'yi releases sayfasindaki "digest" degerleriyle degistir.
-# Kullanim: bash nvim/install-nvim.sh
-# Testler URL'yi/sha256'yi NVIM_URL / NVIM_SHA256 ile degistirir (ag yok).
+# Installs Neovim from the official GitHub release tarball, without sudo:
+# ~/.local/opt/nvim-<version>, linked as ~/.local/bin/nvim.
+# Why not apt: Ubuntu ships neovim 0.11; nvim-treesitter (main branch) needs 0.12
+# ("feat!: drop support for Nvim 0.11"); on 0.11 parser install fails with "attempt to index field 'list'".
+# Version and sha256 are pinned: the archive is not unpacked and the link not changed unless sha256sum -c passes.
+# To upgrade: change NVIM_VERSION and both sha256 values to the "digest" values on the releases page.
+# Usage: bash nvim/install-nvim.sh
+# Tests override the URL, sha256 and arch with NVIM_URL / NVIM_SHA256 / NVIM_ARCH (no network).
 set -Eeuo pipefail
 
 NVIM_VERSION="v0.12.6"
@@ -14,7 +15,7 @@ declare -A NVIM_SHA256_BY_ARCH=(
     [arm64]=8f1f64a0bdb97247034038c3823c6cbad5bdf9ecd5751b85494b71c3ee04c815
 )
 
-arch="$(uname -m)"
+arch="${NVIM_ARCH:-$(uname -m)}"
 case "$arch" in
     x86_64) ;;
     aarch64|arm64) arch=arm64 ;;
@@ -26,7 +27,7 @@ sha="${NVIM_SHA256:-${NVIM_SHA256_BY_ARCH[$arch]}}"
 dest="$HOME/.local/opt/nvim-$NVIM_VERSION"
 link="$HOME/.local/bin/nvim"
 
-# Zaten bu surum kuruluysa ve bag ona gidiyorsa dokunma
+# This version is already installed and linked: nothing to do
 if [ -x "$dest/bin/nvim" ] && [ "$(readlink -- "$link" 2>/dev/null)" = "$dest/bin/nvim" ]; then
     echo "    mevcut: nvim $NVIM_VERSION ($dest)"
     exit 0

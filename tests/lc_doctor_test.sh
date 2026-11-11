@@ -75,6 +75,16 @@ else
     echo "SKIP cikis kodu 0 testi (eksik program:$missing_prog)"
 fi
 
+# nvim version floor is 0.12 (nvim-treesitter main dropped 0.11): fake nvim on PATH
+mkdir -p "$tmp/nv11" "$tmp/nv12"
+printf '#!/bin/sh\necho "NVIM v0.11.6"\n' > "$tmp/nv11/nvim"
+printf '#!/bin/sh\necho "NVIM v0.12.6"\n' > "$tmp/nv12/nvim"
+chmod +x "$tmp/nv11/nvim" "$tmp/nv12/nvim"
+out="$(PATH="$tmp/nv11:$PATH" run)"
+ok "nvim 0.11 MISS" has "$out" "MISS nvim 0.11 is older than 0.12  -> nvim/install-nvim.sh"
+out="$(PATH="$tmp/nv12:$PATH" run)"
+ok "nvim 0.12 ok" has "$out" "ok   nvim 0.12 (>= 0.12)"
+
 # help/tools.tsv'deki her arac paket->komut tablosunda
 nomap=""
 for n in $(awk -F'\t' '!/^#/ && NF >= 2 && $4 != "usage" { print $1 }' "$REPO/help/tools.tsv" | sort -u); do
