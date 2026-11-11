@@ -348,6 +348,13 @@ alias agy-rc='agy --remote-control'
 # help: agy-danger-rc [args...] -- Run Antigravity CLI with permissions auto-approved and remote control enabled
 alias agy-danger-rc='agy --dangerously-skip-permissions --remote-control'
 
+# help: claude-danger [args...] -- Run Claude Code with all permission prompts auto-approved (--dangerously-skip-permissions)
+alias claude-danger='claude --dangerously-skip-permissions'
+# help: claude-rc [args...] -- Run Claude Code with remote control enabled (--rc)
+alias claude-rc='claude --rc'
+# help: claude-danger-rc [args...] -- Run Claude Code with permissions auto-approved and remote control enabled
+alias claude-danger-rc='claude --dangerously-skip-permissions --rc'
+
 # --- yardim: bu reponun dokumanlari (docs/*.md) terminalde ---
 # .bashrc repo'ya sembolik bagliysa dokumanlar bulunur (install.sh boyle kurar).
 _LC_DIR="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.." 2>/dev/null && pwd)"

@@ -18,6 +18,7 @@ Konular: `yardim -l` (kabuk, tmux, nvim, araclar, guvenlik-ve-testler). Bir sey 
 | `lc-issue-hook install` | Bu repoda commit mesajinda `Issue: KEY-123` satiri zorunlu olsun (Gerrit) |
 | `z <klasor>` | En cok gittigin klasore atla (zoxide kuruluysa) |
 | `agy-danger` `agy-rc` `agy-danger-rc` | `agy` izin onayi atlama (`--dangerously-skip-permissions`), uzaktan kontrol (`--remote-control`) ve ikisi birden |
+| `claude-danger` `claude-rc` `claude-danger-rc` | `claude` izin onayi atlama (`--dangerously-skip-permissions`), uzaktan kontrol (`--rc`) ve ikisi birden |
 
 ## tmux (prefix `Ctrl-a`)
 
