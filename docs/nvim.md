@@ -7,7 +7,9 @@ Icindekiler: ayarlar ve arama, ek ozellikler (nvim/lua/cfg), test
 
 ## Ayarlar ve arama (`nvim/init.lua`)
 
-Neovim >= 0.11 gerekir. Eklentiler sabitlenmez: `lazy-lock.json` repo'da tutulmaz, her
+Neovim >= 0.12 gerekir; `nvim/install-nvim.sh` resmi release arsivini sabit surum ve sha256 ile
+`~/.local/opt` altina kurar, `~/.local/bin/nvim` bagini yapar (sudo yok; Ubuntu deposundaki 0.11 yetmez:
+`nvim-treesitter` main dali 0.11 destegini kaldirdi). Eklentiler sabitlenmez: `lazy-lock.json` repo'da tutulmaz, her
 `Lazy sync` en guncel surumu alir. `nvim-treesitter` icin `tree-sitter` CLI gerekir
 (`nvim/install.sh` kurar).
 

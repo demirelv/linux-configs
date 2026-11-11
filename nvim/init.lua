@@ -1,6 +1,7 @@
--- Neovim >= 0.11 gerekir (vim.lsp.enable, vim.fn.getregion).
-if vim.fn.has("nvim-0.11") == 0 then
-  vim.notify("init.lua icin Neovim >= 0.11 gerekli (simdiki: " .. tostring(vim.version()) .. ")", vim.log.levels.ERROR)
+-- Neovim >= 0.12 gerekir (nvim-treesitter main dali 0.11 destegini kaldirdi; vim.lsp.enable, vim.fn.getregion).
+-- Kurulum: nvim/install-nvim.sh (resmi release arsivi, ~/.local/bin/nvim).
+if vim.fn.has("nvim-0.12") == 0 then
+  vim.notify("init.lua icin Neovim >= 0.12 gerekli (nvim/install-nvim.sh) (simdiki: " .. tostring(vim.version()) .. ")", vim.log.levels.ERROR)
   return
 end
 

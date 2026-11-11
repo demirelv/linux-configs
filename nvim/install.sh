@@ -9,13 +9,12 @@ source "$SCRIPT_DIR/../lib/link.sh"
 
 echo "Installing C/C++ dev env with Neovim"
 
-# Ubuntu 24.04+ deposunda neovim yeterince guncel (>=0.11), PPA gerekmiyor.
+# Neovim apt'ten degil, install-nvim.sh ile release arsivinden kurulur (apt surumu 0.11, 0.12 gerekli).
 echo "Installing system packages..."
 # Ucuncu taraf bir depo bozuksa (ornegin Ubuntu surumu icin yayini olmayan PPA) update hata doner;
 # dogru depolarin listesi yine de yenilenir, o yuzden kurulum durmasin.
 sudo apt-get update || echo "    UYARI: apt update hata verdi (bozuk bir depo olabilir); kuruluma devam ediliyor"
 sudo apt-get install -y \
-    neovim \
     clangd \
     clang-format \
     gdb \
@@ -42,10 +41,16 @@ else
 fi
 "$HOME/.fzf/install" --all --no-update-rc
 
-# init.lua Neovim >= 0.11 ister (vim.lsp.enable). Daha eskiyse uyar; kurulum yine de devam eder.
-if ! nvim --headless '+lua os.exit(vim.fn.has("nvim-0.11") == 1 and 0 or 1)' >/dev/null 2>&1; then
-    echo "UYARI: kurulu Neovim 0.11'den eski; init.lua uyari verip yuklenmeyecek."
-    echo "       Guncel surum icin: snap install nvim --classic veya resmi release arsivi."
+# Neovim (sabit surum, sha256 dogrulamali). init.lua >= 0.12 ister.
+echo "Installing Neovim release..."
+bash "$SCRIPT_DIR/install-nvim.sh"
+export PATH="$HOME/.local/bin:$PATH"
+if ! nvim --headless '+lua os.exit(vim.fn.has("nvim-0.12") == 1 and 0 or 1)' >/dev/null 2>&1; then
+    echo "UYARI: PATH'teki nvim 0.12'den eski ($(command -v nvim)); init.lua uyari verip yuklenmeyecek."
+fi
+if dpkg -s neovim >/dev/null 2>&1; then
+    echo "    NOT: apt'teki eski neovim (0.11) hala kurulu; ~/.local/bin once geldigi icin kullanilmaz."
+    echo "         Kaldirmak istersen: sudo apt remove neovim"
 fi
 
 # tree-sitter CLI: nvim-treesitter (main dali) parser derlemek icin ister.

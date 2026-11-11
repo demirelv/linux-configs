@@ -19,7 +19,7 @@ Her sorunun yaninda `->` ile nasil duzeltilecegi yazar.
 | Bolum | Ne denetler |
 |---|---|
 | links | `~/.bashrc`, `~/.tmux.conf`, nvim `init.lua` ve `lua/`, `~/.local/bin/lc-*` repoya sembolik bagli mi; `~/.gitconfig` repodakiyle ayni mi (kopyalanir, bagli degildir) |
-| required programs | `git`, `tmux`, `nvim` (0.11+), `fzf`, `python3`; `tree-sitter` CLI |
+| required programs | `git`, `tmux`, `nvim` (0.12+), `fzf`, `python3`; `tree-sitter` CLI |
 | tmux plugins | resurrect, continuum, extrakto kurulu ve `install.sh`'deki sabit commit'te mi |
 | neovim | eklentiler kurulmus mu (`lazy.nvim`) |
 | shell environment | `~/.bashrc.local`, `PATH` (`~/.local/bin`, `~/.cargo/bin`), `deny-patterns`, repoda pre-commit kancasi |

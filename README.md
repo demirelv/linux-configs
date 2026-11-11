@@ -214,7 +214,7 @@ Ayrinti: [docs/tmux.md](docs/tmux.md).
 
 ### Neovim
 
-Leader `Space`, Neovim >= 0.11. Her kisayolun aciklamasi var; `<F1>` ile aranir.
+Leader `Space`, Neovim >= 0.12 (`nvim/install-nvim.sh`). Her kisayolun aciklamasi var; `<F1>` ile aranir.
 
 | Tus | Ne yapar |
 |---|---|
