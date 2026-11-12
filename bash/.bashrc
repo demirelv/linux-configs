@@ -341,6 +341,9 @@ if command -v bat >/dev/null 2>&1; then                                      # C
 fi
 if command -v eza >/dev/null 2>&1; then alias lt='eza --tree --level=2'; fi  # ls agaci (2 seviye)
 
+# Antigravity CLI (agy): 200K token dolunca otomatik /compact calissin (~/.bashrc.local ezebilir)
+# help-env: AGY_CLI_AUTO_COMPACT_OVERRIDE -- Auto-compact token threshold for Antigravity CLI (default: 200000)
+export AGY_CLI_AUTO_COMPACT_OVERRIDE="${AGY_CLI_AUTO_COMPACT_OVERRIDE:-200000}"
 # help: agy-danger [args...] -- Run Antigravity CLI with all permission prompts auto-approved (--dangerously-skip-permissions)
 alias agy-danger='agy --dangerously-skip-permissions'
 # help: agy-rc [args...] -- Run Antigravity CLI with remote control enabled (--remote-control)

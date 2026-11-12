@@ -37,6 +37,7 @@ Ortam degiskenleri (makineye ozel olanlar `~/.bashrc.local`'a):
 | `TP_ROOT` | `tp`'nin klasorlerini listeledigi dizin |
 | `TMUXT_SERIAL` | `tmuxt`'nin seri portu. Verilmezse `/dev/serial/by-id` altindaki ilk aygit, o da yoksa `/dev/ttyUSB0`. `by-id` adi aygit yeniden baslasa da degismez. |
 | `TMUXT_ETH` | `tmuxt`'nin ag arayuzu (varsayilan `eth0`) |
+| `AGY_CLI_AUTO_COMPACT_OVERRIDE` | Antigravity CLI (`agy`) otomatik context sikistirma (`compact`) token esigi (varsayilan `200000`) |
 
 `tmuxt`, `tio` kuruluysa onu (aygit yeniden baslayinca otomatik yeniden baglanir), degilse `minicom`'u kullanir.
 `EDITOR`/`VISUAL` bos ya da `vi`/`vim` ise `nvim` olur; baska bir editor bilerek ayarlanmissa ezilmez
