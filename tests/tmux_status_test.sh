@@ -23,7 +23,7 @@ conf="$REPO/tmux/.tmux.conf"
 # Sahte cubuk: gercek statusline.sh'e bagimli olmadan kablolamayi olcer.
 cat >"$HOME/.claude/tmux-statusline.sh" <<'STUB'
 #!/bin/bash
-printf 'STATUS-MARKER %s\n' "$1"
+printf 'STATUS-MARKER %s SESSION=%s\n' "$1" "$2"
 STUB
 chmod +x "$HOME/.claude/tmux-statusline.sh"
 
@@ -33,15 +33,18 @@ ok "status iki satir" test "$(tmux -L cwstatus show -g status | awk '{print $2}'
 fmt="$(tmux -L cwstatus show -g 'status-format[1]')"
 ok "alt satir tmux-statusline.sh'i cagirir" has "$fmt" 'tmux-statusline.sh'
 ok "alt satir pane dizinini gecirir" has "$fmt" 'pane_current_path'
+ok "alt satir pane oturumunu gecirir" has "$fmt" '@cw_session'
 ok "status-interval ayarli" test "$(tmux -L cwstatus show -g status-interval | awk '{print $2}')" = 10
 
-# 2) Gercek render: istemci ekraninda alt satirda sahte cubugun ciktisi gorunuyor.
+# 2) Gercek render: istemci ekraninda alt satirda sahte cubugun ciktisi gorunuyor, pane oturumu da geciyor.
+tmux -L cwstatus set-option -p -t "$(tmux -L cwstatus list-panes -t t -F '#{pane_id}' | head -n1)" @cw_session RENDER-SID
 log="$tmp/attach.log"
 (timeout 10 script -q -c "stty cols 180 rows 40; tmux -L cwstatus attach -t t" "$log" >/dev/null 2>&1 &)
 sleep 5
 tmux -L cwstatus detach-client -s t 2>/dev/null || true
 sleep 1
 ok "render: alt satirda cubuk ciktisi var" grep -aq 'STATUS-MARKER' "$log"
+ok "render: pane oturumu ikinci arguman olarak gidiyor" grep -aq 'SESSION=RENDER-SID' "$log"
 
 tmux -L cwstatus kill-server 2>/dev/null || true
 
