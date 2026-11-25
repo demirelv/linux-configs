@@ -44,6 +44,9 @@ bash tests/lc_help_test.sh || fail "lc-help testi"
 bash tests/lc_doctor_test.sh || fail "lc-doctor testi"
 bash tests/commit_msg_test.sh || fail "commit-msg kanca testi"
 
+step "tmux durum cubugu testi"
+bash tests/tmux_status_test.sh || fail "tmux durum cubugu testi"
+
 if [ "$FAST" -eq 0 ]; then
     step "tmux eklenti testi"
     bash tests/tmux_plugins_test.sh || fail "tmux eklenti testi"
