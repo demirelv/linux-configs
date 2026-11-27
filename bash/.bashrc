@@ -357,6 +357,10 @@ alias claude-danger='claude --dangerously-skip-permissions'
 alias claude-rc='claude --rc'
 # help: claude-danger-rc [args...] -- Run Claude Code with permissions auto-approved and remote control enabled
 alias claude-danger-rc='claude --dangerously-skip-permissions --rc'
+# help: claude-mix-danger [args...] -- Run claude-mix with all permission prompts auto-approved (--dangerously-skip-permissions)
+alias claude-mix-danger='claude-mix --dangerously-skip-permissions'
+# help: claude-mix-danger-rc [args...] -- Run claude-mix with permissions auto-approved and remote control enabled
+alias claude-mix-danger-rc='claude-mix --dangerously-skip-permissions --rc'
 
 # --- yardim: bu reponun dokumanlari (docs/*.md) terminalde ---
 # .bashrc repo'ya sembolik bagliysa dokumanlar bulunur (install.sh boyle kurar).
