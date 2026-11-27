@@ -166,6 +166,7 @@ Test bolumu tek tek de calisir: `bash tests/<ad>_test.sh`.
 Kisayollar: `Ctrl-x h` lc-help secici, `Ctrl-r` gecmis arama (atuin kuruluysa dizin / cikis kodu ile), `Ctrl-t` dosya sec
 (fd + bat onizleme), `Alt-c` klasore gir.
 `atuin`: `install-tools.sh extra` bash gecmisini bir kez iceri alir (`atuin import auto`) ve yukari oku tum gecmise acar; elle: `atuin import auto`.
+atuin bash'ta komutlari kaydetmek icin bash-preexec ister: depodaki `bash/bash-preexec.sh` (v0.6.0, MIT) `.bashrc` tarafindan atuin'den once yuklenir; yoksa hicbir komut kaydedilmez ve oturum gecmisi (yukari ok, `session` modu) bos kalir.
 Kuruluysa otomatik etkinlesenler: starship (prompt), mise, atuin, zoxide, direnv.
 
 ### git alias'lari
