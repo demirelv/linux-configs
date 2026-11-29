@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# lc-sysstat: one-line system load for the tmux status bar: CPU, RAM, disk read/write, network down/up.
+#   lc-sysstat        e.g. "CPU 12% RAM 8.1/31G DSK R1.2M W300K NET d45K u3K"
+#   lc-sysstat -h
+# Rates are the change since the previous call (state file in $XDG_RUNTIME_DIR), so the first call prints 0.
+# Disk = whole block devices only (sd*, nvme*n*, vd*, mmcblk*), no partitions/loop. Network = all interfaces
+# except lo, docker*, veth*, br-*, virbr* (bridges would count the same traffic twice).
+set -Eeuo pipefail
+case "${1:-}" in
+    "") ;;
+    -h|--help) sed -n '2,6p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "lc-sysstat: unknown option '$1'" >&2; exit 1 ;;
+esac
+
+state="${XDG_RUNTIME_DIR:-/tmp}/lc-sysstat.$(id -u)"
+
+# CPU: busy and total jiffies from the first line of /proc/stat (idle = idle + iowait).
+read -r _ user nice sys idle iow irq sirq steal _ < /proc/stat
+cpu_total=$((user + nice + sys + idle + iow + irq + sirq + steal))
+cpu_idle=$((idle + iow))
+
+# Disk: sectors (512 B) read/written on whole devices.
+read -r d_rd d_wr < <(awk '$3 ~ /^(sd[a-z]+|vd[a-z]+|xvd[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+)$/ {r+=$6; w+=$10} END {print r+0, w+0}' /proc/diskstats)
+
+# Network: bytes received/sent.
+read -r n_rx n_tx < <(awk -F'[: ]+' 'NR>2 && $2 !~ /^(lo|docker.*|veth.*|br-.*|virbr.*)$/ {rx+=$3; tx+=$11} END {print rx+0, tx+0}' /proc/net/dev)
+
+now="$(date +%s)"
+p_now=0 p_total=0 p_idle=0 p_rd=0 p_wr=0 p_rx=0 p_tx=0
+# shellcheck disable=SC1090
+[ -r "$state" ] && read -r p_now p_total p_idle p_rd p_wr p_rx p_tx < "$state" || true
+printf '%s %s %s %s %s %s %s\n' "$now" "$cpu_total" "$cpu_idle" "$d_rd" "$d_wr" "$n_rx" "$n_tx" > "$state.$$" && mv -f "$state.$$" "$state"
+
+dt=$((now - p_now)); [ "$dt" -ge 1 ] || dt=1
+[ "$p_now" -gt 0 ] || { p_total=$cpu_total; p_idle=$cpu_idle; p_rd=$d_rd; p_wr=$d_wr; p_rx=$n_rx; p_tx=$n_tx; }
+
+dtot=$((cpu_total - p_total))
+cpu=0; [ "$dtot" -gt 0 ] && cpu=$(( (dtot - (cpu_idle - p_idle)) * 100 / dtot ))
+
+rate() { # bytes-per-second from a counter delta, human readable
+    local b=$(( $1 / dt ))
+    if   [ "$b" -ge 1073741824 ]; then printf '%dG' $((b / 1073741824))
+    elif [ "$b" -ge 1048576 ];    then printf '%d.%dM' $((b / 1048576)) $((b % 1048576 * 10 / 1048576))
+    elif [ "$b" -ge 1024 ];       then printf '%dK' $((b / 1024))
+    else printf '%dB' "$b"; fi
+}
+cnt() { [ "$1" -ge "$2" ] && echo $(( $1 - $2 )) || echo 0; }   # counter reset (reboot, iface gone) -> 0
+
+mem_total="$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)"
+mem_avail="$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)"
+used_kb=$((mem_total - mem_avail))
+used="$(awk -v u="$used_kb" 'BEGIN {printf "%.1f", u/1048576}')"
+total="$(awk -v t="$mem_total" 'BEGIN {printf "%.0f", t/1048576}')"
+
+printf 'CPU %d%% RAM %s/%sG DSK R%s W%s NET d%s u%s\n' "$cpu" "$used" "$total" \
+    "$(rate $(( $(cnt "$d_rd" "$p_rd") * 512 )))" "$(rate $(( $(cnt "$d_wr" "$p_wr") * 512 )))" \
+    "$(rate "$(cnt "$n_rx" "$p_rx")")" "$(rate "$(cnt "$n_tx" "$p_tx")")"

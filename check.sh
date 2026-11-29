@@ -18,7 +18,7 @@ fail() { failed=$((failed + 1)); failed_steps+=("$1"); }
 
 step "sozdizimi (bash -n)"
 # -co: henuz commit edilmemis yeni dosyalar da taransin
-mapfile -t files < <(git ls-files -co --exclude-standard -- '*.sh' bash/.bashrc .githooks/pre-commit bin/lc-help bin/lc-doctor bin/lc-issue-hook git/hooks/commit-msg)
+mapfile -t files < <(git ls-files -co --exclude-standard -- '*.sh' bash/.bashrc .githooks/pre-commit bin/lc-help bin/lc-doctor bin/lc-issue-hook bin/lc-sysstat git/hooks/commit-msg)
 for f in "${files[@]}"; do
     if bash -n "$f"; then echo "ok   $f"; else echo "HATA $f"; fail "bash -n $f"; fi
 done

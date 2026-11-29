@@ -30,7 +30,7 @@ ln -s "$REPO/bash/.bashrc" "$HOME/.bashrc"
 ln -s "$REPO/tmux/.tmux.conf" "$HOME/.tmux.conf"
 ln -s "$REPO/nvim/init.lua" "$HOME/.config/nvim/init.lua"
 ln -s "$REPO/nvim/lua" "$HOME/.config/nvim/lua"
-for b in lc-help lc-doctor lc-issue-hook; do ln -s "$REPO/bin/$b" "$HOME/.local/bin/$b"; done
+for b in lc-help lc-doctor lc-issue-hook lc-sysstat; do ln -s "$REPO/bin/$b" "$HOME/.local/bin/$b"; done
 cp "$REPO/git/.gitconfig" "$HOME/.gitconfig"
 out="$(run)"
 ok "baglar kurulunca bag MISS'i yok" not has "$out" "is not a link"

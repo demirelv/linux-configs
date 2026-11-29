@@ -36,7 +36,7 @@ check_link "$HOME/.bashrc" "$REPO/bash/.bashrc" "./install.sh"
 check_link "$HOME/.tmux.conf" "$REPO/tmux/.tmux.conf" "./install.sh"
 check_link "$HOME/.config/nvim/init.lua" "$REPO/nvim/init.lua" "./install.sh"
 check_link "$HOME/.config/nvim/lua" "$REPO/nvim/lua" "./install.sh"
-for b in lc-help lc-doctor lc-issue-hook; do
+for b in lc-help lc-doctor lc-issue-hook lc-sysstat; do
     check_link "$HOME/.local/bin/$b" "$REPO/bin/$b" "./install.sh"
 done
 if [ -f "$HOME/.gitconfig" ]; then

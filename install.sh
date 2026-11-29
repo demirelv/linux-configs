@@ -90,6 +90,7 @@ if [ "$WITH_DOTFILES" -eq 1 ]; then
     # lc-help: komut/kisayol arama (kabukta Ctrl-x h, tmux Prefix F1). ~/.local/bin PATH'te olmali.
     link_file "$REPO_DIR/bin/lc-help" "$HOME/.local/bin/lc-help"
     link_file "$REPO_DIR/bin/lc-doctor" "$HOME/.local/bin/lc-doctor"           # kurulum denetimi
+    link_file "$REPO_DIR/bin/lc-sysstat" "$HOME/.local/bin/lc-sysstat"         # tmux status: CPU/RAM/disk/ag
     link_file "$REPO_DIR/bin/lc-issue-hook" "$HOME/.local/bin/lc-issue-hook"   # Gerrit Issue: kancasi
 
     # .gitconfig KOPYALANIR (baglanmaz): icindeki kullanici kimligi makineye gore degisebilir.

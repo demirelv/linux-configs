@@ -16,6 +16,7 @@ Icindekiler: temel ayarlar, eklentiler (resurrect/continuum), nvim-tmux gezinti
 | `Prefix` + `h/j/k/l`, `H/J/K/L` | Pane'e gec, pane boyutu |
 | `Prefix` + `Ctrl-v` | Copy mode (vi tuslari: `v` sec, `y` panoya kopyala) |
 | `Prefix` + `P`, sag tik | Sistem panosundan yapistir |
+| *(otomatik)* | Sag alt: `CPU RAM DSK R/W NET d/u` (`lc-sysstat`; disk ve ag hizi iki yenileme arasindaki fark, 10 s) |
 | *(otomatik)* | Terminal basligi `session · host` olur (ssh ile baglaninca da; `set-titles`) |
 | `Prefix` + `F1` | `lc-help` popup'i (komut ve kisayol arama) |
 | `Prefix` + `Tab` | Ekrandaki metinden (URL, yol, hash, IP) sec ve kopyala/yaz: `extrakto` eklentisi (python3 + fzf gerekir) |
