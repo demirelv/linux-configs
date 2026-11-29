@@ -408,3 +408,16 @@ if command -v lc-help >/dev/null 2>&1; then
     bind -x '"\C-xh": _lc_help_pick'
     complete -W 'cmd env git local tmux nvim tool -k --keys -l --list --pick --tsv --popup --rebuild -h --help' lc-help
 fi
+
+# --- auto-tmux: her yeni terminal kendi tmux session'ini acar ---
+# Terminal basina AYRI session (numarali: 0, 1, 2 ...); `new-session` hic `-A` kullanmaz, bu yuzden baska
+# terminalin session'ina baglanmaz. Terminalden cikinca (exit) session de kapanir; `Prefix d` ile ayrilirsan
+# session yasar ve `tm <ad>` / `tmux attach` ile donulur.
+# Atlanir: tmux icinde, etkilesimsiz kabuk, TTY yok, IDE/ajan terminali (VSCODE_*, CLAUDECODE), tmux yok.
+# Kapatmak icin ~/.bashrc.local'a: export LC_AUTO_TMUX=0
+# help-env: LC_AUTO_TMUX -- Set to 0 to stop every new terminal from starting its own tmux session (default: 1)
+if [ "${LC_AUTO_TMUX:-1}" != "0" ] && [ -z "${TMUX:-}" ] && [[ $- == *i* ]] \
+    && [ -t 0 ] && [ -t 1 ] && [ -z "${VSCODE_INJECTION:-}${TERM_PROGRAM_VSCODE:-}${CLAUDECODE:-}" ] \
+    && [ "${TERM_PROGRAM:-}" != "vscode" ] && command -v tmux >/dev/null 2>&1; then
+    exec tmux new-session
+fi
