@@ -204,6 +204,19 @@ okc "mise kuruluysa etkinlesir" has "$integ" "M=1"
 okc "atuin kuruluysa baslatilir" has "$integ" "A=1"
 okc "atuin icin bash-preexec yuklenir (yoksa komut kaydedilmez)" has "$integ" "P=defined"
 okc "starship kuruluysa baslatilir" has "$integ" "S=1"
+# atuin oturumu tmux session'ina baglanir: ayni session'da pane'ler ortak, farkli session'lar ayri ATUIN_SESSION alir
+if command -v tmux >/dev/null 2>&1; then
+    sock="shelltest-$$"
+    atuin_probe='bash -ic "echo AS=\$ATUIN_SESSION" 2>/dev/null | grep -o "AS=.*" > '
+    tmux -L "$sock" -f /dev/null new-session -d -s one "HOME=$fh2 $atuin_probe $tmp/as1; sleep 5"
+    tmux -L "$sock" new-session -d -s two "HOME=$fh2 $atuin_probe $tmp/as2; sleep 5"
+    tmux -L "$sock" new-window -t one "HOME=$fh2 $atuin_probe $tmp/as1b; sleep 5"
+    sleep 1.5
+    tmux -L "$sock" kill-server 2>/dev/null
+    okc "atuin: tmux session basina ATUIN_SESSION dolu" test "$(cat "$tmp/as1" 2>/dev/null)" != "AS=" -a -s "$tmp/as1"
+    okc "atuin: ayni tmux session'inda pencereler ayni ATUIN_SESSION'u paylasir" test "$(cat "$tmp/as1" 2>/dev/null)" = "$(cat "$tmp/as1b" 2>/dev/null)"
+    okc "atuin: farkli tmux session'lari farkli ATUIN_SESSION alir" test "$(cat "$tmp/as1" 2>/dev/null)" != "$(cat "$tmp/as2" 2>/dev/null)"
+fi
 okc "$HOME/.cargo/bin varsa PATH'e girer" has "$integ" ".cargo/bin/rg-stub"
 printf '#!/bin/sh\nprintf "AGY=%%s COMPACT=%%s\\n" "$*" "${AGY_CLI_AUTO_COMPACT_OVERRIDE:-}"\n' > "$fh2/.local/bin/agy"; chmod +x "$fh2/.local/bin/agy"
 printf '#!/bin/sh\nprintf "CLAUDE=%%s\\n" "$*"\n' > "$fh2/.local/bin/claude"; chmod +x "$fh2/.local/bin/claude"

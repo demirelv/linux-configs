@@ -335,6 +335,15 @@ if command -v atuin >/dev/null 2>&1; then
     # shellcheck source=bash/bash-preexec.sh
     [ -n "${bash_preexec_imported:-}" ] || source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/bash-preexec.sh"
     eval "$(atuin init bash)"    # Ctrl-r: dizin/cikis kodu ile gecmis arama
+    # Atuin "session" filtresi tmux session'ina baglansin: ayni tmux session'indaki tum pane/pencereler ayni
+    # ATUIN_SESSION'u paylasir, baska tmux session'i ayri gecmis gorur. tmux disinda atuin'in kabuk basina
+    # uuid'si kalir. init'ten SONRA atanir (init kendi uuid'sini yazar); deger session_id+olusma zamanindan turer.
+    if [ -n "${TMUX:-}" ] && command -v md5sum >/dev/null 2>&1; then
+        _atuin_tmux_key="$(tmux display-message -p ${TMUX_PANE:+-t "$TMUX_PANE"} '#{socket_path}:#{session_id}:#{session_created}' 2>/dev/null)"
+        [ -z "$_atuin_tmux_key" ] || ATUIN_SESSION="$(printf '%s' "$_atuin_tmux_key" | md5sum | cut -c1-32)"
+        export ATUIN_SESSION
+        unset _atuin_tmux_key
+    fi
 fi
 if command -v starship >/dev/null 2>&1; then eval "$(starship init bash)"; fi   # prompt (en sonda: PROMPT_COMMAND'i sarar)
 if command -v direnv >/dev/null 2>&1; then eval "$(direnv hook bash)"; fi   # klasore girince .envrc yukler
