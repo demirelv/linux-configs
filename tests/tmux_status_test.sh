@@ -34,6 +34,8 @@ fmt="$(tmux -L cwstatus show -g 'status-format[1]')"
 ok "alt satir tmux-statusline.sh'i cagirir" has "$fmt" 'tmux-statusline.sh'
 ok "alt satir pane dizinini gecirir" has "$fmt" 'pane_current_path'
 ok "alt satir pane oturumunu gecirir" has "$fmt" '@cw_session'
+ok "terminal basligi tmux session adini gosterir" test "$(tmux -L cwstatus show -g set-titles | awk '{print $2}')" = on
+ok "baslik: session adi + host" has "$(tmux -L cwstatus show -g set-titles-string)" '#S'
 ok "status-interval ayarli" test "$(tmux -L cwstatus show -g status-interval | awk '{print $2}')" = 10
 
 # 2) Gercek render: istemci ekraninda alt satirda sahte cubugun ciktisi gorunuyor, pane oturumu da geciyor.
